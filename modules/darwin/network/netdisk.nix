@@ -18,6 +18,7 @@ in
       "adrive"
       "baidunetdisk"
       "nutstore"
+      "quarkclouddrive"
     ];
   };
 }

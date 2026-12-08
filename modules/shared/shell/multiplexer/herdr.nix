@@ -90,7 +90,8 @@ in
           "claude"
           "codex"
         ];
-        switch_ascii_input_source_in_prefix = mkDefault true;
+        # BUG: 有些时候会导致 space 失灵
+        # switch_ascii_input_source_in_prefix = mkDefault true;
       };
       update = {
         channel = mkDefault "stable";

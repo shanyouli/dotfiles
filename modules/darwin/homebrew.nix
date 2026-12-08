@@ -64,6 +64,8 @@ in
           HOMEBREW_PIP_INDEX_URL=${domain}/pypi/web/simple
           # HOMEBREW_BREW_GIT_REMOTE=${domain}/${need_git}homebrew/brew.git
           # HOMEBREW_CORE_GIT_REMOTE=${domain}/${need_git}homebrew/homebrew-core.git
+          # 下载并发数量
+          HOMEBREW_DOWNLOAD_CONCURRENCY=1
         '';
       }
     ))
