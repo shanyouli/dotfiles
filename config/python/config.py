@@ -1,16 +1,13 @@
-# -*- coding: utf-8 -*-
-import os
-import sys
-import readline
 import atexit
-import subprocess
-import time
 import importlib.util  # 引入用于静默检测的工具
-
-
+import os
+import readline
+import subprocess
+import sys
+import time
+from code import InteractiveConsole
 from pathlib import Path
 from tempfile import mkstemp
-from code import InteractiveConsole
 
 
 # --- 1. 魔法退出 ---
@@ -22,7 +19,7 @@ def patch_exit():
         if obj:
             try:
                 type(obj).__repr__ = lambda s: s()
-            except Exception:
+            except Exception:  # noqa: BLE001, S110 -- 交互模式下的尽力而为设置，失败不应影响 REPL 启动
                 pass
 
 
@@ -69,7 +66,7 @@ class OptimizedConsole(InteractiveConsole):
                 self._highlight_print(content)
                 self.runsource(content)
             return ""
-        except Exception:
+        except Exception:  # noqa: BLE001 -- 交互模式下的尽力而为设置，失败不应影响 REPL 启动
             return ""
         finally:
             if os.path.exists(tmpfl):
@@ -79,8 +76,8 @@ class OptimizedConsole(InteractiveConsole):
         """仅在真正需要时尝试导入 pygments"""
         if importlib.util.find_spec("pygments"):
             from pygments import highlight
-            from pygments.lexers import PythonLexer
             from pygments.formatters import TerminalFormatter
+            from pygments.lexers import PythonLexer
 
             print(highlight(code, PythonLexer(), TerminalFormatter()).strip())
         else:
@@ -131,7 +128,7 @@ def setup_runtime():
 
         # 4. 注册退出时保存
         atexit.register(readline.write_history_file, str(hist_path))
-    except Exception:
+    except Exception:  # noqa: BLE001, S110 -- 交互模式下的尽力而为设置，失败不应影响 REPL 启动
         # 调试建议：开发阶段可以打印 e 看看具体的权限错误等
         # print(f"History Error: {e}")
         pass
@@ -143,7 +140,7 @@ def setup_runtime():
 
     # 打印优化：仅在存在时导入
     if importlib.util.find_spec("rich"):
-        from rich import pretty, traceback, inspect
+        from rich import inspect, pretty, traceback
 
         pretty.install()
         traceback.install(show_locals=False)
