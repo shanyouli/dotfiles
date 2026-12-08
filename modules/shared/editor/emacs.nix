@@ -122,13 +122,8 @@ in
             epkgs.emt
             epkgs.emacs-reader
             # etaf
-            epkgs.etaf-ui
-            epkgs.etaf-posframe
             epkgs.etaf
-            epkgs.etaf-db
-            epkgs.ebox
-            epkgs.ecss
-            epkgs.ekp
+
             epkgs.elog
           ]
           ++ optionals cfg.rime.enable [ epkgs.rimel ]
