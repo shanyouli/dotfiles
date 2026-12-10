@@ -83,6 +83,7 @@
       multiplexer = {
         default = "tmux";
         tmux.service.startup = false;
+        herdr.enable = true;
       };
 
     };
@@ -102,7 +103,6 @@
       modern.enable = true;
       fastfetch.enable = true;
       rime.enable = true;
-      herdr.enable = true;
       translate = {
         enable = true;
         deeplx = {
