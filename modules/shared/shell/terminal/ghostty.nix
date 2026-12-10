@@ -66,7 +66,7 @@ in
           clipboard-write = "allow";
 
           # 主题配置"
-          theme = "light:Rose Pine Dawn,dark:Rose Pine";
+          theme = "light:Modus Operandi Tinted,dark:Modus Vivendi Tinted";
           # 启动默认大小, 更具体大小推荐遵从窗口管理工具
           window-height = 33;
           window-width = 120;
