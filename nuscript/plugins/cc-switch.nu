@@ -116,6 +116,21 @@ def get-opencode-help [info] {
   }
 }
 
+def get-grokbuild-help [info: any] {
+  let cfg = $info.info.config | from toml
+  let default_model = $cfg.models.default
+  let default_model_info = $cfg.model | get -o $default_model
+
+  {
+    name: ($default_model_info | get -o name)
+    is_current: ($info | get -o is_current | default true)
+    base_url: ($default_model_info | get -o base_url | default "")
+    api_type: "openai-responses"
+    api_key: ($default_model_info | get -o api_key | default "")
+    model: $default_model
+  }
+}
+
 # Normalize a provider row according to the target app type.
 def get-app-help [app: string, info: any] {
   match $app {
@@ -123,6 +138,7 @@ def get-app-help [app: string, info: any] {
     gemini => { get-gemini-help $info }
     claude => { get-claude-help $info }
     opencode => { get-opencode-help $info }
+    grokbuild => { get-grokbuild-help $info }
     _ => {
       error make { msg: $"Unsupported app: ($app)" }
     }
