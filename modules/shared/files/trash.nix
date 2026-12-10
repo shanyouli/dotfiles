@@ -16,12 +16,12 @@ in
     enable = mkEnableOption "Whether to trash by commoand line";
   };
   config = mkMerge [
-    (mkIf (cfg.enable && pkgs.stdenvNoCC.isDarwin) {
+    (mkIf (cfg.enable && pkgs.stdenvNoCC.hostPlatform.isDarwin) {
       home.packages = [ pkgs.darwin.trash ];
       modules.shell.aliases.rm = "trash";
       modules.shell.aliases.rmi = "trash -F";
     })
-    (mkIf (cfg.enable && pkgs.stdenvNoCC.isLinux) {
+    (mkIf (cfg.enable && pkgs.stdenvNoCC.hostPlatform.isLinux) {
       home.packages = [ pkgs.trashy ];
       modules.shell.aliases = {
         rm = "trashy put";

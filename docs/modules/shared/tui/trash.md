@@ -11,9 +11,9 @@
 
 ## 条件分支
 
-- 当 `cfg.enable && pkgs.stdenvNoCC.isDarwin` 为真时激活
+- 当 `cfg.enable && pkgs.stdenvNoCC.hostPlatform.isDarwin` 为真时激活
 - 当 `!cfg.enable` 为真时激活
-- 当 `cfg.enable && pkgs.stdenvNoCC.isLinux` 为真时激活
+- 当 `cfg.enable && pkgs.stdenvNoCC.hostPlatform.isLinux` 为真时激活
 
 ## 配置行为
 

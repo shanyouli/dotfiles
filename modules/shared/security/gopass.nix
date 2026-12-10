@@ -11,7 +11,7 @@ let
   cfg = config.modules.security.gopass;
   package = pkgs.gopass;
   qtpass =
-    if pkgs.stdenvNoCC.isLinux then
+    if pkgs.stdenvNoCC.hostPlatform.isLinux then
       pkgs.qtpass
     else
       pkgs.qtpass.overrideAttrs (_old: {
@@ -71,7 +71,7 @@ in
             ];
           nativeHostsName =
             n:
-            if pkgs.stdenvNoCC.isLinux && (isFirefox n) then
+            if pkgs.stdenvNoCC.hostPlatform.isLinux && (isFirefox n) then
               "native-messaging-hosts"
             else
               "NativeMessagingHosts";

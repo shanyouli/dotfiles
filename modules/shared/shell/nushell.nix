@@ -180,7 +180,7 @@ in
              ${optionalString cfm.carapace.enable (
                let
                  carapace_path =
-                   if pkgs.stdenvNoCC.isDarwin then
+                   if pkgs.stdenvNoCC.hostPlatform.isDarwin then
                      ''($env.HOME | path join "Library" "Application Support" "carapace" "bin" | path expand)''
                    else
                      ''($env.XDG_CONFIG_HOME | path join "carapace" "bin" | path expand)'';

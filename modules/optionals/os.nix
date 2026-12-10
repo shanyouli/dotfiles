@@ -40,7 +40,7 @@ in
           home = config.home.homeDirectory;
           uid = mkDefault 1000;
         }
-        (mkIf pkgs.stdenvNoCC.isLinux {
+        (mkIf pkgs.stdenvNoCC.hostPlatform.isLinux {
           extraGroups = [ "wheel" ];
           group = "users";
           isNormalUser = true;
@@ -117,7 +117,7 @@ in
           # 关于 linux 和 macos 上， xdg_runtime_dir 的不同位置
           # see@https://stackoverflow.com/questions/14237142/xdg-runtime-dir-on-mac-os-x
           XDG_RUNTIME_DIR =
-            if pkgs.stdenvNoCC.isDarwin then
+            if pkgs.stdenvNoCC.hostPlatform.isDarwin then
               "$(getconf DARWIN_USER_TEMP_DIR)"
             else
               "/run/user/${toString config.user.uid}";
@@ -127,7 +127,7 @@ in
           let
             pathLine =
               if config.env ? PATH then
-                optionalString pkgs.stdenvNoCC.isLinux ''export PATH="${config.env.PATH}''${PATH:+:}$PATH"''
+                optionalString pkgs.stdenvNoCC.hostPlatform.isLinux ''export PATH="${config.env.PATH}''${PATH:+:}$PATH"''
               else
                 "";
           in

@@ -204,7 +204,7 @@ in
           ];
           # Using hard links
           # a BUG: about darwin see@https://github.com/NixOS/nix/issues/7273
-          auto-optimise-store = mkDefault (!pkgs.stdenvNoCC.isDarwin);
+          auto-optimise-store = mkDefault (!pkgs.stdenvNoCC.hostPlatform.isDarwin);
           trusted-public-keys = [
             "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
             "shanyouli.cachix.org-1:19ndCE7zQfn5vIVLbBZk6XG0D7Ago7oRNNgIRV/Oabw="

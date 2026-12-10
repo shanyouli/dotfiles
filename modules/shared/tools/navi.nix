@@ -11,7 +11,7 @@ let
   cfm = config.modules;
   cfg = cfm.tools.navi;
   dataDir =
-    if pkgs.stdenvNoCC.isLinux then
+    if pkgs.stdenvNoCC.hostPlatform.isLinux then
       "${config.home.dataDir}/navi/cheats"
     else
       "$HOME/Library/Application Support/navi/cheats";

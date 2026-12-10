@@ -4,7 +4,11 @@
     let
       oscheck =
         let
-          osConfig = if pkgs.stdenvNoCC.isDarwin then self.darwinConfigurations else self.nixosConfigurations;
+          osConfig =
+            if pkgs.stdenvNoCC.hostPlatform.isDarwin then
+              self.darwinConfigurations
+            else
+              self.nixosConfigurations;
         in
         osConfig."test@${system}".config.system.build.toplevel;
       # homecheck = self.legacyPackages.${system}.homeConfigurations.test.activationPackage;

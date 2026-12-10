@@ -18,7 +18,7 @@ let
     #!${pkgs.stdenv.shell}
     export MYSQL_UNIX_PORT=${mysqlSocket}
     export MYSQL_HOME=${cfg.service.workdir}
-    ${optionalString pkgs.stdenvNoCC.isDarwin ''
+    ${optionalString pkgs.stdenvNoCC.hostPlatform.isDarwin ''
       /bin/launchctl setenv MYSQL_UNIX_PORT ${mysqlSocket}
     ''}
     # start the daemon
@@ -31,7 +31,7 @@ let
     echo "Please MYSQL_UNIX_PORT as '${mysqlSocket}'"
     finish() {
       ${cfg.package}/bin/mysqladmin -u root --socket=$MYSQL_UNIX_PORT shutdown
-      ${optionalString pkgs.stdenvNoCC.isDarwin ''
+      ${optionalString pkgs.stdenvNoCC.hostPlatform.isDarwin ''
         /bin/launchctl unsetenv MYSQL_UNIX_PORT
       ''}
       kill $MYSQL_PID

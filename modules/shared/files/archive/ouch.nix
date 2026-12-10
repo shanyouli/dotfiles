@@ -21,7 +21,7 @@ in
   config = mkIf cfg.enable {
     home.packages =
       with pkgs;
-      [ ouch ] ++ lib.optionals (stdenvNoCC.isDarwin || stdenvNoCC.isx86_64) [ rar ];
+      [ ouch ] ++ lib.optionals (stdenvNoCC.hostPlatform.isDarwin || stdenvNoCC.isx86_64) [ rar ];
     modules.shell.aliases.unzip = "ouch decompress";
     modules.shell.aliases.zip = "ouch compress";
   };

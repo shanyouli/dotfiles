@@ -9,8 +9,8 @@
 |------|------|--------|------|
 | `enable` | bool | Whether to google-chrome | 是否启用 |
 | `dev.enable` | bool | true |  |
-| `useBrew` | bool | pkgs.stdenvNoCC.isDarwin |  |
-| `package` | types.package | if pkgs.stdenvNoCC.isLinux then pkgs.google-chrome else pkgs.darwinapps.chrome | The Chrome module to use. |
+| `useBrew` | bool | pkgs.stdenvNoCC.hostPlatform.isDarwin |  |
+| `package` | types.package | if pkgs.stdenvNoCC.hostPlatform.isLinux then pkgs.google-chrome else pkgs.darwinapps.chrome | The Chrome module to use. |
 
 ## 条件分支
 

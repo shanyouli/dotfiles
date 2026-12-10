@@ -19,7 +19,7 @@ in
   };
   config = mkMerge [
     (mkIf cfg.netease.enable {
-      home.packages = [ (mkIf pkgs.stdenvNoCC.isLinux pkgs.netease-cloud-music-gtk) ];
+      home.packages = [ (mkIf pkgs.stdenvNoCC.hostPlatform.isLinux pkgs.netease-cloud-music-gtk) ];
     })
   ];
 }

@@ -21,7 +21,7 @@ in
       git-crypt
       # pre-commit # git 提交前自检, 改用 uv tool install pre-commit
       prek
-      (mkIf (cfg.enGui && stdenvNoCC.isLinux) github-desktop)
+      (mkIf (cfg.enGui && stdenvNoCC.hostPlatform.isLinux) github-desktop)
       # 更快的克隆速度。
       gitu
     ];
@@ -37,7 +37,7 @@ in
         user.name = mkDefault my.fullName;
         user.email = mkDefault my.useremail;
         credential.helper =
-          if pkgs.stdenvNoCC.isDarwin then "osxkeychain" else "cache --timeout=1000000000";
+          if pkgs.stdenvNoCC.hostPlatform.isDarwin then "osxkeychain" else "cache --timeout=1000000000";
         commit.verbose = true;
         fetch.prune = true;
         http.sslVerify = true;
