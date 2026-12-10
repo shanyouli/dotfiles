@@ -75,6 +75,7 @@
         startup = false;
         enable = true;
       };
+      package = pkgs.unstable.qbittorrent-enhance-nox;
     };
     editor = {
       emacs = {

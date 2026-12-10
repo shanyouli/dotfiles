@@ -83,6 +83,7 @@
       enGui = false;
       service.startup = false;
       service.enable = true;
+      package = pkgs.unstable.qbittorrent-enhance-nox;
     };
     network.tg = {
       enable = true;

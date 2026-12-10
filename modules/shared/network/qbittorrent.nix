@@ -19,8 +19,8 @@ in
       with pkgs;
       mkOption {
         type = types.package;
-        default = pkgs.qbittorrent-enhanced;
-        apply = _v: if cfg.enGui then pkgs.qbittorrent-enhanced else pkgs.qbittorrent-enhanced-nox;
+        default = pkgs.qbittorrent;
+        apply = _v: if cfg.enGui then pkgs.qbittorrent else pkgs.qbittorrent-nox;
         description = "qbittorrent use package";
       };
     webui = mkOption {
