@@ -28,15 +28,13 @@ in
     }
     (mkIf cfg.mycli.enable {
       # mycli mysql 一个好用的客户端
-      home.packages = [ pkgs.mycli ];
+      # BUG: mycli need pycryptodomex~=3.23.0 not satisfied by version 3.24.1
+      # home.packages = [ pkgs.mycli ];
       modules.shell.zsh.prevInit = ''
         MYCLI_HISTFILE="${config.home.cacheDir}/mycli/mycli.history"
       '';
       home.configFile."mycli/myclirc".source = "${my.paths.dotfiles.config}/mycli/myclirc";
     })
-    (mkIf cfg.dblab.enable {
-      # NOTE: nixpkgs-25.11 dblab darwin build error
-      home.packages = if pkgs.stdenvNoCC.hostPlatform.isDarwin then [ ] else [ pkgs.dblab ];
-    })
+    (mkIf cfg.dblab.enable { home.packages = [ pkgs.dblab ]; })
   ]);
 }
