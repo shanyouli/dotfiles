@@ -14,7 +14,7 @@ in
 {
   options.modules.media = {
     enable = mkEnableOption "Whether to use media tools";
-    ffmpeg.pkg = mkOpt types.package pkgs.ffmpeg-full;
+    ffmpeg.pkg = mkOpt types.package pkgs.ffmpeg;
     stream.enable = mkBoolOpt true;
   };
   config = mkIf cfg.enable {

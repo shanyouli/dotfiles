@@ -8,7 +8,7 @@
 | 选项 | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
 | `enable` | bool | Whether to use media tools | 是否启用 |
-| `ffmpeg.pkg` | types.package | pkgs.ffmpeg-full |  |
+| `ffmpeg.pkg` | types.package | pkgs.ffmpeg |  |
 | `enable` | bool | true |  |
 
 ## 平台差异
