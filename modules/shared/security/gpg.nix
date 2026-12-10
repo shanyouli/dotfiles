@@ -33,7 +33,7 @@ in
         defaultCacheTtlSsh = cfg.cacheTTL;
         maxCacheTtl = cfg.cacheTTL;
         maxCacheTtlSsh = cfg.cacheTTL;
-        pinentryPackage = pkgs.pinentry-gnome3;
+        pinentry.package = pkgs.pinentry-gnome3;
       };
     })
     (mkIf pkgs.stdenvNoCC.isDarwin {
