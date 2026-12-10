@@ -80,11 +80,11 @@
         wezterm.enable = true;
         alacritty.enable = true;
       };
-
-      tmux = {
-        enable = true;
-        service.startup = false;
+      multiplexer = {
+        default = "tmux";
+        tmux.service.startup = false;
       };
+
     };
 
     files = {
