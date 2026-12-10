@@ -14,6 +14,9 @@ on:
 jobs:
   update:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
       # - uses: styfle/cancel-workflow-action@0.7.0
       #   with:
@@ -58,18 +61,27 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           branch: flakebot
           force: true
-      - name: pull-request-action
+      - name: Ensure flakebot pull request is open
         if: steps.update.outputs.changed == 'true'
-        uses: vsoch/pull-request-action@1.1.1
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PULL_REQUEST_FROM_BRANCH: "flakebot"
-          PULL_REQUEST_BRANCH: "master"
-          MAINTAINER_CANT_MODIFY: true
-          PASS_IF_EXISTS: true
-          PASS_ON_ERROR: true
-          PULL_REQUEST_UPDATE: true
-          PULL_REQUEST_TITLE: "Update Flake Inputs"
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          pr_number="$(gh api --method GET "repos/${GITHUB_REPOSITORY}/pulls" \
+            -f "head=${GITHUB_REPOSITORY_OWNER}:flakebot" \
+            -f base=master \
+            -f state=open \
+            --jq '.[0].number // empty')"
+          if [[ -n "$pr_number" ]]; then
+            echo "Pull request #${pr_number} is already open."
+          else
+            gh pr create --repo "$GITHUB_REPOSITORY" \
+              --head flakebot \
+              --base master \
+              --title "Update Flake Inputs" \
+              --body "This is an automated pull request to update from branch flakebot" \
+              --no-maintainer-edit
+          fi
       - name: Trigger second workflow
         if: steps.update.outputs.changed == 'true'
         run: |
