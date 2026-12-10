@@ -19,7 +19,7 @@ let
     nativeBuildInputs = [
       pkgs.makeWrapper
       nushell
-      installShellFiles
+      pkgs.installShellFiles
     ];
 
     installPhase = ''
@@ -30,7 +30,7 @@ let
 
       mkdir -p $out/bin
       installShellCompletion --cmd m \
-        --bash <(${nushell}/bin/nu $out/share/m/scripts/completions.nu --shell bash --print)
+        --bash <(${nushell}/bin/nu $out/share/m/scripts/completions.nu --shell bash --print) \
         --zsh <(${nushell}/bin/nu $out/share/m/scripts/completions.nu --shell zsh --print)
       makeWrapper ${nushell}/bin/nu $out/bin/m \
         --add-flags "$out/share/m/mod.nu"
