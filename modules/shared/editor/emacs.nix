@@ -159,9 +159,6 @@ in
         configFile."doom/config.init.el".text = ''
           ;;; config.init.el -*- lexical-binding: t; -*-
           (setq lsp-bridge-python-command "${config.modules.dev.python.finalPkg}/bin/python3")
-          ${lib.optionalString pkgs.stdenvNoCC.hostPlatform.isLinux ''
-            (setq emt-lib-path "${pkgs.ewt-rs}lib/libewt.so")
-          ''}
         ''
         + optionalString cfg.rime.enable (
           let
