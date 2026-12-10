@@ -249,11 +249,19 @@ def gen-bash [tree: record] {
     ($lines | str join "\n")
 }
 
-# 生成 zsh/bash 补全文件到 completions/（--out 指定目录）。
-export def main [--out: string = ""] {
+# 根据 shell 选项生成补全文件；可保存到指定目录，也可将内容输出到标准输出。
+export def main [
+    --shell: string = "both"
+    --out: string = ""
+    --print
+] {
     const base = (path self | path dirname | path dirname)
-    let outdir = (if ($out | is-empty) { $"($base)/completions" } else { $out })
-    mkdir $outdir
+    let shells = (match $shell {
+        "zsh" => ["zsh"]
+        "bash" => ["bash"]
+        "both" => ["zsh" "bash"]
+        _ => { error make { msg: $'unsupported shell: ($shell); expected zsh, bash, or both' } }
+    })
 
     let plugins = (get-plugin-list $base)
     let commands = (help commands
@@ -261,8 +269,28 @@ export def main [--out: string = ""] {
         | where {|c| (normalize-name $c.name) not-in $EXCLUDE }
     )
     let tree = (build-tree $commands)
+    let outputs = ($shells | each {|item|
+        if $item == "zsh" {
+            { name: "_m", content: (gen-zsh $tree) }
+        } else {
+            { name: "m.bash", content: (gen-bash $tree) }
+        }
+    })
 
-    (gen-zsh $tree) | save -f $"($outdir)/_m"
-    (gen-bash $tree) | save -f $"($outdir)/m.bash"
-    print $"generated ($outdir)/_m and ($outdir)/m.bash"
+    if $print {
+        for output in $outputs {
+            if ($outputs | length) > 1 {
+                print $"# --- generated: ($output.name) ---"
+            }
+            print $output.content
+        }
+    } else {
+        let outdir = (if ($out | is-empty) { $"($base)/completions" } else { $out })
+        mkdir $outdir
+        for output in $outputs {
+            $output.content | save -f ($outdir | path join $output.name)
+        }
+        let names = ($outputs | get name | each {|name| $outdir | path join $name } | str join " and ")
+        print $"generated ($names)"
+    }
 }
