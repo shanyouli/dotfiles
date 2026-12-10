@@ -19,7 +19,7 @@ let
     nativeBuildInputs = [
       pkgs.makeWrapper
       nushell
-      installShellFiles
+      pkgs.installShellFiles
     ];
 
     installPhase = ''
