@@ -14,7 +14,7 @@ let
     let
       package = pkgs.alacritty;
     in
-    if pkgs.stdenvNoCC.isLinux then
+    if pkgs.stdenvNoCC.hostPlatform.isLinux then
       package
     else
       pkgs.symlinkJoin {

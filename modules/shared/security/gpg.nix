@@ -25,7 +25,7 @@ in
         homedir = "${config.home.configDir}/gnupg";
       };
     }
-    (mkIf pkgs.stdenvNoCC.isLinux {
+    (mkIf pkgs.stdenvNoCC.hostPlatform.isLinux {
       home.packages = [ pkgs.tomb ];
       home.hmServices.gpg-agent = {
         enable = true;
@@ -36,7 +36,7 @@ in
         pinentry.package = pkgs.pinentry-gnome3;
       };
     })
-    (mkIf pkgs.stdenvNoCC.isDarwin {
+    (mkIf pkgs.stdenvNoCC.hostPlatform.isDarwin {
       # HACK Without this config file you get "No pinentry program" on 20.03.
       #      programs.gnupg.agent.pinentryFlavor doesn't appear to work, and this
       #      is cleaner than overriding the systemd unit.

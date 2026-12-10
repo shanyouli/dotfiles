@@ -23,7 +23,7 @@ in
         cmake
         llvmPackages.libcxx
       ]
-      ++ optionals stdenvNoCC.isLinux [
+      ++ optionals stdenvNoCC.hostPlatform.isLinux [
         bear
         gdb
         clang
@@ -32,7 +32,7 @@ in
       with pkgs.vscode-extensions;
       let
         cpp =
-          if pkgs.stdenvNoCC.isLinux then
+          if pkgs.stdenvNoCC.hostPlatform.isLinux then
             ms-vscode.cpptools
           else
             pkgs.vscode-utils.extensionFromVscodeMarketplace {

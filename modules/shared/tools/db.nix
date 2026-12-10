@@ -36,7 +36,7 @@ in
     })
     (mkIf cfg.dblab.enable {
       # NOTE: nixpkgs-25.11 dblab darwin build error
-      home.packages = if pkgs.stdenvNoCC.isDarwin then [ ] else [ pkgs.dblab ];
+      home.packages = if pkgs.stdenvNoCC.hostPlatform.isDarwin then [ ] else [ pkgs.dblab ];
     })
   ]);
 }

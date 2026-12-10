@@ -12,7 +12,7 @@ let
   cfg = cfm.browser.firefox;
   mozillaConfDir = cfm.browser.configDir.firefox;
   cfgConfDir =
-    if pkgs.stdenvNoCC.isDarwin then
+    if pkgs.stdenvNoCC.hostPlatform.isDarwin then
       "Library/Application Support/Firefox"
     else
       "${mozillaConfDir}/firefox";
@@ -24,7 +24,7 @@ let
     in
     if package == null then
       null
-    else if pkgs.stdenvNoCC.isDarwin then
+    else if pkgs.stdenvNoCC.hostPlatform.isDarwin then
       package
     else
       package.override (old: {
@@ -41,7 +41,7 @@ in
     flex.enable = mkBoolOpt true;
     package = mkOption {
       type = with types; nullOr package;
-      default = if pkgs.stdenvNoCC.isLinux then pkgs.firefox else pkgs.darwinapps.firefox;
+      default = if pkgs.stdenvNoCC.hostPlatform.isLinux then pkgs.firefox else pkgs.darwinapps.firefox;
       description = "The Firefox package to use. ";
     };
     finalPackage = mkOption {
@@ -172,7 +172,8 @@ in
         (mkIf (cfg.userChrome == "" && (!cfg.flex.enable)) {
           "${profilePath}/chrome/userChrome.css".source =
             let
-              name = if pkgs.stdenvNoCC.isDarwin then "userChrome-darwin.css" else "userChrome-linux.css";
+              name =
+                if pkgs.stdenvNoCC.hostPlatform.isDarwin then "userChrome-darwin.css" else "userChrome-linux.css";
             in
             "${my.paths.dotfiles.config}/firefox/chrome/${name}";
         })

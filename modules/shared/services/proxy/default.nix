@@ -44,7 +44,7 @@ in
           ''
             #!${pkgs.stdenv.shell}
           ''
-          + optionalString pkgs.stdenvNoCC.isDarwin ''
+          + optionalString pkgs.stdenvNoCC.hostPlatform.isDarwin ''
             function random_el_in_arr() {
                 local arr=("$@")
                 printf '%s' "''${arr[RANDOM % $#]}"

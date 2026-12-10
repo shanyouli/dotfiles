@@ -19,6 +19,6 @@ in
   };
   config = mkIf cfg.enable {
     home.packages = [ cfg.ffmpeg.pkg ] ++ optionals cfg.stream.enable [ pkgs.seam ];
-    # ++ optional (pkgs.stdenvNoCC.isLinux && config.modules.media.video.mpv.enable) [pkgs.mpvc];
+    # ++ optional (pkgs.stdenvNoCC.hostPlatform.isLinux && config.modules.media.video.mpv.enable) [pkgs.mpvc];
   };
 }

@@ -128,7 +128,7 @@ in
         };
         prefix =
           let
-            inherit (pkgs.stdenvNoCC) isAarch64 isAarch32;
+            inherit (pkgs.stdenvNoCC.hostPlatform) isAarch64 isAarch32;
           in
           if isAarch64 || isAarch32 then "/opt/homebrew" else "/usr/local";
         # taps 必须同时在此声明：nix-darwin 以 `brew bundle --force-cleanup` 激活，

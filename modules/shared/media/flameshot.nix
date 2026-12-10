@@ -12,7 +12,7 @@ let
   cfg = cfm.flameshot;
   basePkg = pkgs.flameshot;
   package =
-    if pkgs.stdenvNoCC.isDarwin then
+    if pkgs.stdenvNoCC.hostPlatform.isDarwin then
       basePkg.overrideAttrs (old: {
         postInstall = (optionalString (old ? postInstall) old.postInstall) + ''
           if [[ -d $out/bin/flameshot.app ]]; then

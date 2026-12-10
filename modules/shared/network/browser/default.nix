@@ -106,7 +106,7 @@ in
       let
         # browsers = ["firefox" "chrome" "chromium" "brave" "librewolf" "vivaldi"];
         package =
-          if (!pkgs.stdenvNoCC.isDarwin) then
+          if (!pkgs.stdenvNoCC.hostPlatform.isDarwin) then
             if cfg.fallback == "brave" then
               [ pkgs.brave ]
             else if cfg.fallback == "vivaldi" then
