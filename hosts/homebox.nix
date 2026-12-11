@@ -45,7 +45,7 @@
     # 比较后选择
     media = {
       enable = true;
-      ffmpeg.pkg = pkgs.unstable.ffmpeg-full;
+      ffmpeg.pkg = pkgs.ffmpeg;
       stream.enable = true;
       music = {
         default = "kew";
