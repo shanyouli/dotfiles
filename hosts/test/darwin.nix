@@ -37,6 +37,7 @@
     media = {
       enable = true;
       stream.enable = true;
+      ffmpeg.pkg = pkgs.unstable.ffmpeg-full;
       music = {
         default = "mpd";
         netease.enable = true;
