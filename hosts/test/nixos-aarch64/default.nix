@@ -209,6 +209,7 @@
     shell.multiplexer = {
       default = "tmux";
       tmux.service.startup = false;
+      rex.enable = true;
     };
 
     security.gpg = {

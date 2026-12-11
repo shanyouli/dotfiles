@@ -136,6 +136,7 @@
     shell.multiplexer = {
       default = "herdr";
       herdr.service.startup = false;
+      rex.enable = true;
     };
     tools.adb.enable = true;
     tools.ugrep.enable = true;
