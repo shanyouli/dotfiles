@@ -67,6 +67,7 @@
     };
     media = {
       enable = true;
+      ffmpeg.pkg = if pkgs.stdenv.hostPlatform.isDarwin then pkgs.ffmpeg else pkgs.ffmpeg-full;
       stream.enable = true;
       flameshot.enable = true;
 
