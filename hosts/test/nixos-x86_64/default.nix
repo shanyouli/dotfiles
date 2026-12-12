@@ -84,6 +84,7 @@
         default = "tmux";
         tmux.service.startup = false;
         herdr.enable = true;
+        rex.enable = true;
       };
 
     };

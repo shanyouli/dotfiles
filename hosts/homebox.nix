@@ -149,6 +149,7 @@
 
     tools.navi.enable = true;
     shell.multiplexer.default = "herdr";
+    shell.multiplexer.rex.enable = true;
     tools.adb.enable = true;
     # ugrep.enable = true;
     security.gpg = {
