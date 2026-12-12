@@ -26,7 +26,7 @@ in
       ) "shanyouli/tap/neovide-pure")
     ]
     ++ optionals cfg.enable [
-      "shanyouli/tap/winc" # 或者 "lite-edit" "coteditor"
+      "winc" # 或者 "lite-edit" "coteditor"
       "shanyouli/tap/nomo" # markdown 编写工具，可以媲美 typora
     ];
   };
