@@ -263,11 +263,7 @@ in
         ]
         ++ optionals (config.modules.network.tg.enable && (config.modules.network.tg.package == null)) [
           "telegram"
-        ]
-        ++ optionals (
-          config.modules.shell.multiplexer.rex.enable
-          && (config.modules.shell.multiplexer.rex.package == null)
-        ) [ "rex-app" ];
+        ];
         brews = [
           # "mysql"
           "mist-cli"
