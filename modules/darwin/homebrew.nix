@@ -229,7 +229,7 @@ in
           "shanyouli/tap/bilibili-video-downloader"
 
           # "fluent-reader" # RSS 阅读工具 or "netnewswire", 改用rss插件
-          "shanyouli/tap/mrrss"
+          "shanyouli/tap/mrrss" # 在 firefox 中使用插件 Dox reader
 
           "glide-browser"
 

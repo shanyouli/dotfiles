@@ -107,8 +107,6 @@ in
             epkgs.emacsql
             # epkgs.telega
             epkgs.eat
-            epkgs.pdf-tools
-            epkgs.saveplace-pdf-view
 
             epkgs.puni
             epkgs.ef-themes
@@ -120,7 +118,7 @@ in
             epkgs.treesit-grammars.with-all-grammars
             #
             epkgs.emt
-            epkgs.emacs-reader
+            epkgs.emacs-reader # replace epkgs.pdf-tools epkgs.saveplace-pdf-view
             # etaf
             epkgs.etaf
 
