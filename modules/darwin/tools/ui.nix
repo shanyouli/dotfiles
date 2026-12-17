@@ -11,7 +11,8 @@ with lib;
 with my;
 let
   cfg = config.modules.macos.tools.ui;
-  cfgPkg = if cfg.ice.enable then "jordanbaird-ice" else "hiddenbar"; # or "dozer";
+  # thaw: 一个基于 jordanbaird-ice 开发的活跃 hidden bar 工具
+  cfgPkg = if cfg.ice.enable then "thaw" else "hiddenbar"; # or "dozer";
 in
 {
   options.modules.macos.tools.ui = {
