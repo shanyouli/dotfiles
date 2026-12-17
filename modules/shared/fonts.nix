@@ -25,10 +25,6 @@ in
       nerd-fonts.symbols-only
       maple-mono-nf-vf # maple-mono-vf
       maple-mono-nf-cn-vf # maple-mono-cn-vf maple-mono-nf-cn-vf
-      pragmasevka-nerd # pragmasevka
-      pragmasevka-sans
-      pragmasevka-serif
-      pragmasevka-sc-nf # pragmasevka-sc
     ];
   };
 }
