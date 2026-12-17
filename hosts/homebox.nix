@@ -244,7 +244,7 @@
           local.enable = lib.mkForce false;
         };
         finder.enable = true;
-        # ui.ice.enable = true;
+        ui.ice.enable = true;
       };
       # media.music 相关暂未启用（兼容层：options 默认值取自 shared）
       # media.music.lx.enable = true;
