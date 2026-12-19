@@ -46,7 +46,7 @@
 
     # 托管 homebrew 本体（钉死版本、自动迁移既有安装）；包声明仍走 nix-darwin 的 homebrew.*
     # 注：该项目只声明 brew-src 一个 input，不涉及 nixpkgs，因此无需 follows
-    nix-homebrew.url = "github:JinxCappa/nix-homebrew";
+    nix-homebrew.url = "github:zhaofengli/nix-homebrew";
 
     # nix-homebrew 声明式 taps（flake = false：当作仓库快照，不当作 flake）
     # key 名对应 Library/Taps 下的目录名，格式为 owner/homebrew-<repo>
