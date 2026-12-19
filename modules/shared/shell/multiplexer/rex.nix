@@ -22,5 +22,9 @@ in
       extraDescription = "If this value is null, 表示目前不支持使用 nix 管理，但可以使用 homebrew 安装";
     };
   };
-  config = mkIf cfg.enable { modules.shell.multiplexer.rex.package = mkDefault null; };
+  config = mkIf cfg.enable {
+    modules.shell.multiplexer.rex.package = mkDefault null;
+
+    modules.editor.emacs.extraPkgs = epkgs: [ epkgs.rexel ];
+  };
 }
