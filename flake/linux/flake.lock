@@ -246,11 +246,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797674065,
-        "narHash": "sha256-vKFOuAxMmVjp+1M+2A5Muwb28J8sPE0Vfhi/Lev6P4I=",
+        "lastModified": 1797676592,
+        "narHash": "sha256-wKV3A8ukfcjsTlztfsjfMaLcnzTLCL9MtopkvDRTaxM=",
         "owner": "shanyouli",
         "repo": "nur-packages",
-        "rev": "e252a65aa89d277075dd858e00d8a7d0df2aae41",
+        "rev": "6356224909d95e5af54fc25343bc1a09f87e406c",
         "type": "github"
       },
       "original": {
