@@ -140,7 +140,7 @@ in
           cfg.pkg
 
           pkgs.graphviz
-          pkgs.pandoc
+          pkgs.weavon # pkgs.pandoc
 
           #dirvish 包需要的工具
           # poppler

@@ -232,6 +232,7 @@ in
           "shanyouli/tap/mrrss" # 在 firefox 中使用插件 Dox reader
 
           "glide-browser"
+          "ladybird"
 
           (mkIf (!config.modules.macos.tools.rime.enable) "shanyouli/tap/windinput")
 

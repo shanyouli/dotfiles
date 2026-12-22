@@ -18,7 +18,7 @@ in
       "skim" # PDF
       "calibre" # "koodo-reader", 书籍管理和阅读
       # "shanyouli/tap/alexandria" # 阅读工具
-      "shanyouli/tap/readest"
+      "readest"
     ];
   };
 }
