@@ -17,7 +17,7 @@ in
   config = mkIf cfg.enable {
     homebrew = {
       casks = [
-        "tencent-lemon" # 文件清理 or ""clean-me""
+        # "tencent-lemon" # 文件清理 or ""clean-me""
         "pearcleaner" # app 卸载工具 or "appcleaner"
       ];
       brews = [ "mole" ];
