@@ -28,9 +28,9 @@ in
     {
       home.packages = with pkgs; [
         # mtranserver 的 meta.platforms 只有 x86_64-linux 与 aarch64-darwin
-        (mkIf (stdenvNoCC.isx86_64 || stdenvNoCC.hostPlatform.isDarwin) mtranserver)
+        (mkIf (stdenvNoCC.hostPlatform.isx86_64 || stdenvNoCC.hostPlatform.isDarwin) mtranserver)
         # libretranslate 也许 mtranserver 更好
-        # (mkIf stdenvNoCC.isx86_64 libretranslate)
+        # (mkIf stdenvNoCC.hostPlatform.isx86_64 libretranslate)
         (mkIf cfg.deeplx.enable pkgs)
         # awk 编写的 google 翻译工具
         (mkIf cfg.remote.enable translate-shell)
