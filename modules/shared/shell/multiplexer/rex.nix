@@ -25,6 +25,8 @@ in
   config = mkIf cfg.enable {
     modules.shell.multiplexer.rex.package = mkDefault null;
 
-    modules.editor.emacs.extraPkgs = epkgs: [ epkgs.rexel ];
+    modules.editor.emacs.extraPkgs = epkgs: [
+      (epkgs.rexel.override { inherit (epkgs.unstable) ghostel; })
+    ];
   };
 }
