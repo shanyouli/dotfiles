@@ -12,7 +12,7 @@ with my;
 let
   cfg = config.modules.macos.tools.ui;
   # thaw: 一个基于 jordanbaird-ice 开发的活跃 hidden bar 工具
-  cfgPkg = if cfg.ice.enable then "thaw" else "hiddenbar"; # or "dozer";
+  cfgPkg = if cfg.ice.enable then "thaw@beta" else "hiddenbar"; # or "dozer";
 in
 {
   options.modules.macos.tools.ui = {
