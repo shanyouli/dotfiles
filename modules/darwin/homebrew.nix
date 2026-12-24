@@ -239,6 +239,8 @@ in
           (mkIf config.modules.security.gopass.enable "ente-auth")
 
           "shanyouli/tap/noda" # 思维导图工具
+
+          "shanyouli/tap/runvitra" # 进程管理工具
         ]
         ++ optionals config.modules.tools.adb.enable [
           # # 使用第三方工具取代openmtp，MacDroid.app

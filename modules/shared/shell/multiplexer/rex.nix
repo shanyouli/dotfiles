@@ -17,16 +17,19 @@ in
     # 使用 nix 安装方法： ‘nix profile add https://pkgs.superlogical.com/rex/nix/stable.tar.gz’
     # or 执行 shell: curl -fsSL https://pkgs.superlogical.com/rex/install.sh | sh
     enable = mkEnableOption "一款提供 api 的 终端复用工具";
+    client.enable = mkBoolOpt cfg.enable;
     package = mkPackageOption pkgs "rex-app" {
       nullable = true;
       extraDescription = "If this value is null, 表示目前不支持使用 nix 管理，但可以使用 homebrew 安装";
     };
   };
-  config = mkIf cfg.enable {
-    modules.shell.multiplexer.rex.package = mkDefault null;
+  config = mkIf cfg.enable (mkMerge [
+    {
+      modules.shell.multiplexer.rex.package = mkDefault null;
 
-    modules.editor.emacs.extraPkgs = epkgs: [
-      (epkgs.rexel.override { inherit (epkgs.unstable) ghostel; })
-    ];
-  };
+      modules.editor.emacs.extraPkgs = epkgs: [
+        (epkgs.rexel.override { inherit (epkgs.unstable) ghostel; })
+      ];
+    }
+  ]);
 }
