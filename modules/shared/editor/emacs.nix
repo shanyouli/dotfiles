@@ -157,7 +157,8 @@ in
           pkgs.emacs-lsp-booster # emacs-lsp-booster , 更快的使用 lsp 服务
 
           (mkIf config.modules.security.gpg.enable pkgs.pinentry-emacs) # in emacs gnupg prompts
-          pkgs.texlive.combined.scheme-medium
+
+          pkgs.texliveMedium
         ];
         configFile."doom/config.init.el".text = ''
           ;;; config.init.el -*- lexical-binding: t; -*-
