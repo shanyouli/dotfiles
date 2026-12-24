@@ -14,6 +14,7 @@ let
     "wezterm"
     "alacritty"
     "ghostty"
+    "rex"
   ];
 in
 {
@@ -36,5 +37,11 @@ in
     (mkIf (cfg.default == "wezterm") { modules.shell.terminal.wezterm.enable = true; })
     (mkIf (cfg.default == "alacritty") { modules.shell.terminal.alacritty.enable = true; })
     (mkIf (cfg.default == "ghostty") { modules.shell.terminal.ghostty.enable = true; })
+    (mkIf (cfg.default == "rex") {
+      modules.shell.multiplexer.rex = {
+        enable = mkDefault true;
+        client.enable = mkDefault true;
+      };
+    })
   ]);
 }

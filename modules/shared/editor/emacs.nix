@@ -123,6 +123,8 @@ in
             epkgs.etaf
 
             epkgs.elog
+
+            epkgs.egfx-browser
           ]
           ++ optionals cfg.rime.enable [ epkgs.rimel ]
           ++ optionals config.modules.dev.just.enable [
@@ -130,7 +132,10 @@ in
             epkgs.justl
           ]
           ++ optionals config.modules.shell.nushell.enable [ epkgs.nushell-ts-mode ]
-          ++ optionals cfg.ghostel.enable [ epkgs.unstable.ghostel ];
+          ++ optionals cfg.ghostel.enable [
+            epkgs.unstable.ghostel
+            epkgs.unstable.evil-ghostel
+          ];
         pkg = emacsWithPackages cfg.extraPkgs;
       };
     }

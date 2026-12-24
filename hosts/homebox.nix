@@ -109,8 +109,7 @@
     };
 
     # # gui（前台 GUI 应用）
-    shell.terminal.default = "ghostty";
-    # shell.terminal.ghostty.enable = true;
+    shell.terminal.default = "rex";
 
     network.localsend.enable = true; # 需要gui，局域网文件传输工具
 
@@ -149,7 +148,6 @@
 
     tools.navi.enable = true;
     shell.multiplexer.default = "herdr";
-    shell.multiplexer.rex.enable = true;
     tools.adb.enable = true;
     # ugrep.enable = true;
     security.gpg = {
