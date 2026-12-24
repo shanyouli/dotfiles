@@ -26,12 +26,9 @@ in
       # neteasemusic or yesplaymusic
       # vox or foobar2000 auralplayer
       homebrew.casks = [
-        "shanyouli/tap/lyricsx"
-        # "shanyouli/tap/auralplayer" # 无法支持多项选择
-        # "foobar2000"
-        # "shanyouli/tap/museeks"
-        "shanyouli/tap/petrichor"
-        # "notunes" # 阻止 applemusic 自启动
+        "shanyouli/tap/lyrimuse" # "shanyouli/tap/lyricsx"
+        "shanyouli/tap/petrichor" # "foobar2000", "shanyouli/tap/museeks"
+        # "notunes" # 阻止 applemusic 自启动， 目前使用 hammspoon 取代
       ]
       ++ optionals config.modules.media.music.gtk.netease.enable [ "yesplaymusic" ]
       ++ optionals cfg.lx.enable [ "lx-music" ]
