@@ -232,7 +232,7 @@ in
           "shanyouli/tap/mrrss" # 在 firefox 中使用插件 Dox reader
 
           "glide-browser"
-          "ladybird"
+          # "ladybird" # 使用 C++ 构建引擎的 浏览器，再不使用 扩展时，内存占用非常小
 
           (mkIf (!config.modules.macos.tools.rime.enable) "shanyouli/tap/windinput")
 
