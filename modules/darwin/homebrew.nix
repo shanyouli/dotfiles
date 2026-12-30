@@ -47,6 +47,10 @@ in
         HOMEBREW_API_AUTO_UPDATE_SECS=2678400
         # cat
         HOMEBREW_BAT=1
+        # 即使禁止常规的自动更新，也需要允许 API 刷新
+        # NOTE: 如果需要仅执行 API，更新也许下面命令更好：
+        #   `HOMEBREW_FORCE_API_AUTO_UPDATE=1 brew outdated`
+        HOMEBRE_FORCE_API_AUTO_UPDATE=1
       '';
     }
     # (mkIf (!cfg.useMirror) { homebrew.taps = map (x: "homebrew/" + x) can_mirror_taps; })
@@ -105,14 +109,10 @@ in
         mutableTaps = false;
         # key 为 Library/Taps 下的目录名（owner/homebrew-repo）
         taps = {
-          "buo/homebrew-cask-upgrade" = inputs.homebrew-tap-buo;
           "shanyouli/homebrew-tap" = inputs.homebrew-tap-shanyouli;
         };
         # 非官方 tap 需显式信任（Homebrew 5 起强制）
-        trust.taps = [
-          "buo/cask-upgrade"
-          "shanyouli/tap"
-        ];
+        trust.taps = [ "shanyouli/tap" ];
       };
       # NOTE: update homebrew activation script
       homebrew = {
@@ -137,10 +137,6 @@ in
         # 声明后 bundle 侧会因 Tap#installed? 直接跳过（不会 clone 只读目录）。
         taps = [
           {
-            name = "buo/cask-upgrade";
-            trusted = true;
-          }
-          {
             name = "shanyouli/tap";
             trusted = true;
           }
@@ -149,7 +145,7 @@ in
           "tinycast" # or "raycast" # 取代 spotlight
 
           # "stats" # 状态显示, 目前无法显示温度。
-          "macs-fan-control" # 用来控制 fan 的工具
+          "fanbar" # "macs-fan-control" # 用来控制 fan 的工具
           # "easydict" # 翻译软件, 基本没有使用过（macos 自带的已经足够好）
           "jetbrains-toolbox"
           # "syncthing" 同步
