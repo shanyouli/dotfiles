@@ -1,41 +1,5 @@
 #!/usr/bin/env zsh
 
-function doom() {
-    # 不导入某些变量
-    local old_PATH=$PATH
-    export PATH=$(echo $PATH | tr ':' '\n' | grep -v '^/nix/store' | paste -sd:)
-
-    if [[ -n $EMACSDIR ]]; then
-        _DOOM_HOME=$EMACSDIR
-    elif [[ -d ${XDG_CONFIG:-${HOME}/.config}/emacs ]]; then
-        _DOOM_HOME=${XDG_CONFIG:-${HOME}/.config}/emacs
-    else
-        _DOOM_HOME=${HOME}/.emacs.d
-    fi
-    if [[ -n $1 ]]; then
-        local _setenv=0
-        if [[ $1 == "env" ]] && [[ -z $2 ]]; then
-            _setenv=1
-        elif [[ $1 == "upgrade" ]] || [[ $1 == "install" ]]; then
-            _setenv=1
-        elif [[ $1 == "sync" ]]; then
-            shift
-            ${_DOOM_HOME}/bin/doom sync -e "$@"
-            return 0
-        fi
-        ${_DOOM_HOME}/bin/doom "$@"
-        if [[ $_setenv -eq 1 ]]; then
-            ${_DOOM_HOME}/bin/doom env -d "EMACSLOADPATH" \
-                -d "EMACSNATIVELOADPATH" \
-                -d "emacsWithPackages_site.*" \
-                -d "FZF.*"
-        fi
-    else
-        ${_DOOM_HOME}/bin/doom help
-    fi
-    export PATH=$old_PATH
-}
-
 # clear scrollback
 if [[ -n $INSIDE_EMACS ]]; then
     DISABLE_AUTO_TITLE="true"
