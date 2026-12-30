@@ -52,10 +52,6 @@
     # key 名对应 Library/Taps 下的目录名，格式为 owner/homebrew-<repo>
     # 注：刻意不声明 homebrew-core / homebrew-cask，保留 API 模式让 formula/cask
     #     元数据自动更新（否则会触发 HOMEBREW_NO_INSTALL_FROM_API=1 并被 pin 死）
-    homebrew-tap-buo = {
-      url = "github:buo/homebrew-cask-upgrade";
-      flake = false;
-    };
     homebrew-tap-shanyouli = {
       url = "github:shanyouli/homebrew-tap";
       flake = false;
