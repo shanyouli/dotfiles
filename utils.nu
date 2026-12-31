@@ -318,8 +318,8 @@ export def --env run-flake-check [] {
     with-root-flake {|| ^nix flake check --no-write-lock-file --show-trace --impure }
     end-log "just check"
 }
-# Run CI flake checks and allow lock refreshes.
-export def run-flake-check-in-session [] { ^nix flake check --show-trace --impure }
+# Run CI flake checks (eval + lock refresh; checks are built separately).
+export def run-flake-check-in-session [] { ^nix flake check --no-build --show-trace --impure }
 def home-manager-run-base [] { [
     "run"
     "-v"

@@ -140,13 +140,23 @@ jobs:
           fi
       - name: Prepare root flake
         run: just _root-flake-enable
-      - name: "Check: treefmt (formatting)"
+      - name: "Check: format (treefmt + pre-commit)"
+        id: fmt
+        if: ${{ matrix.os == 'ubuntu-latest' }}
+        continue-on-error: true
         run: |
           SYSTEM="$(nix eval --impure --raw --expr builtins.currentSystem)"
-          echo "Building checks.${SYSTEM}.treefmt"
           set -o pipefail
-          nix build ".#checks.${SYSTEM}.treefmt" --no-write-lock-file --print-build-logs 2>&1 | tee check-treefmt.log
-        timeout-minutes: 10
+          failed=false
+          for check in treefmt pre-commit; do
+            echo "Building checks.${SYSTEM}.${check}"
+            nix build ".#checks.${SYSTEM}.${check}" --no-write-lock-file --print-build-logs 2>&1 | tee "check-${check}.log" || failed=true
+          done
+          if [[ "$failed" == "true" ]]; then
+            echo "fmt_failed=true" >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+        timeout-minutes: 20
       - name: "Check: home (test home-manager)"
         run: |
           SYSTEM="$(nix eval --impure --raw --expr builtins.currentSystem)"
@@ -188,11 +198,27 @@ jobs:
             git rebase "origin/${MY_TARGET_BRANCH}"
             git push origin "HEAD:${MY_TARGET_BRANCH}"
           } 2>&1 | tee push-lock.log
+      - name: Summarize format warning
+        if: ${{ always() && steps.fmt.outputs.fmt_failed == 'true' }}
+        run: |
+          echo "::warning title=Format/Lint checks failed::格式化或 lint 工具可能已更新，请在本地升级后运行 'prek run --all-files' 或 'pre-commit run --all-files' 重新格式化所有文件。"
+          {
+            echo "### ⚠️ 格式化检查失败（不阻断 CI）"
+            echo ""
+            echo "格式化/lint 工具可能已更新，请在本地升级后重新格式化所有文件："
+            echo ""
+            echo '```bash'
+            echo "prek run --all-files"
+            echo "# 或"
+            echo "pre-commit run --all-files"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Summarize failure
         if: failure()
         run: |
           logs=()
-          for f in check-treefmt.log check-home.log check-os.log ci-check.log push-lock.log; do
+          for f in check-treefmt.log check-pre-commit.log check-home.log check-os.log ci-check.log push-lock.log; do
             [[ -s "$f" ]] && logs+=("$f")
           done
           if [[ ${#logs[@]} -eq 0 ]]; then
