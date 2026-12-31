@@ -10,12 +10,14 @@ with my;
 let
   cfg = config.modules.macos.tools.hammerspoon;
   cfmLua = config.modules.dev.lua;
-  useDevLua = cfmLua.enable && ((versions.majorMinor cfmLua.package.version) == "5.4");
+  useDevLua =
+    cfmLua.enable && ((versions.majorMinor cfmLua.package.version) == "5.4") && (!cfg.useV2);
   luaEnv = if useDevLua then cfmLua.finalPkg else pkgs.lua5_4.withPackages cfg.luaExtensions;
 in
 {
   options.modules.macos.tools.hammerspoon = {
     enable = mkBoolOpt false;
+    useV2 = mkBoolOpt false; # 是否使用 hammerspoon2,默认使用 hammerspoon
     luaExtensions = mkOption {
       default = _self: [ ];
       example = literalExpression "ps: [ps.lyaml]";
@@ -33,9 +35,10 @@ in
   };
 
   config = mkIf cfg.enable (mkMerge [
-    {
+    { homebrew.brews = [ "blueutil" ]; }
+    (mkIf cfg.useV2 { homebrew.casks = [ "shanyouli/tap/hammerspoon2" ]; })
+    (mkIf (!cfg.useV2) {
       homebrew.casks = [ "hammerspoon" ];
-      homebrew.brews = [ "blueutil" ];
       # 使用 hammerspoon 来管理 如何打开 url
       # user.packages = [pkgs.defaultbrowser];
       home.configFile."hammerspoon/nixpath.lua".text = ''
@@ -57,7 +60,7 @@ in
           fennel
           jeejah
         ];
-    }
+    })
     (mkIf useDevLua { modules.dev.lua.extraPkgs = cfg.luaExtensions; })
   ]);
 }
