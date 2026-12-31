@@ -211,9 +211,8 @@ in
 
           ## 一些其他推荐应用
           ## 数据库
-          # "arctype" # 数据库mysql, postgres,SQLite等，.medis2 redis, # TablePlus
-          # "sequel-ace" # mysql
-          "tablepro"
+          # "arctype" # 数据库mysql, postgres,SQLite等，.medis2 redis
+          "dbx" # "sequel-ace" 支持 mysql ; "tablepro" or "arctype"
           # "navicat-premium"
 
           # "maccy" # clip 剪切薄，使用raycast取代
