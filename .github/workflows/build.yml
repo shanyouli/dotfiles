@@ -179,15 +179,20 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git"
-          git fetch origin "${MY_TARGET_BRANCH}"
-          git rebase "origin/${MY_TARGET_BRANCH}"
-          git push origin "HEAD:${MY_TARGET_BRANCH}"
+          set -o pipefail
+          rm -f flake.nix flake.lock
+          git checkout -- flake.nix flake.lock
+          {
+            git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git"
+            git fetch origin "${MY_TARGET_BRANCH}"
+            git rebase "origin/${MY_TARGET_BRANCH}"
+            git push origin "HEAD:${MY_TARGET_BRANCH}"
+          } 2>&1 | tee push-lock.log
       - name: Summarize failure
         if: failure()
         run: |
           logs=()
-          for f in check-treefmt.log check-home.log check-os.log ci-check.log; do
+          for f in check-treefmt.log check-home.log check-os.log ci-check.log push-lock.log; do
             [[ -s "$f" ]] && logs+=("$f")
           done
           if [[ ${#logs[@]} -eq 0 ]]; then
