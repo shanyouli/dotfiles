@@ -156,7 +156,7 @@ in
 
           "wechat"
           "qq"
-          "wpsoffice-cn" # "microsoft-office" , 手动安装
+          # "wpsoffice-cn" # "microsoft-office" , 手动安装
 
           # "mactex" # 使用 texlive 取代
 
