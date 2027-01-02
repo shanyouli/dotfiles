@@ -118,7 +118,7 @@ in
             epkgs.treesit-grammars.with-all-grammars
             #
             epkgs.emt
-            epkgs.emacs-reader # replace epkgs.pdf-tools epkgs.saveplace-pdf-view
+            epkgs.emureader # replace epkgs.pdf-tools epkgs.saveplace-pdf-view
             # etaf
             epkgs.etaf
 
