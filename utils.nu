@@ -291,15 +291,19 @@ export def --env commit-flake-input-updates [] {
     }
 }
 # Run the full multi-target CI input update flow.
-export def --env ci-update-flake-inputs [] {
+export def --env ci-update-flake-inputs [--update-stable] {
     init-log "just ci update"
     with-ci-root-flake {||
         init linux
         update-current-root-inputs ...(common-update-inputs linux)
         init darwin
         update-current-root-inputs ...(common-update-inputs darwin)
-        if (should-update-stable-inputs) {
-            log-stable-update
+        if $update_stable or (should-update-stable-inputs) {
+            if $update_stable {
+                log info "update stable inputs: forced by --update-stable"
+            } else {
+                log-stable-update
+            }
             init linux
             update-current-root-inputs ...(stable-update-inputs linux)
             init darwin

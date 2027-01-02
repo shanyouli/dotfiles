@@ -37,7 +37,7 @@ ci subcmd='check' *args='':
     #!/usr/bin/env nu
     use {{ utils_nu }} *
     match "{{ subcmd }}" {
-        "update" => { ci-update-flake-inputs }
+        "update" => { ci-update-flake-inputs ...("{{ args }}" | split words) }
         "check" => { ci-flake-check }
         _ => { error make { msg: "usage: just ci [update|check]" } }
     }

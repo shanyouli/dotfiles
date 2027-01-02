@@ -9,6 +9,11 @@ on:
   #   branches:
   #     - master
   workflow_dispatch:
+    inputs:
+      update_stable:
+        description: "Also update stable inputs (nixpkgs-stable, home-manager, darwin)"
+        type: boolean
+        default: false
 
 # A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
@@ -46,7 +51,12 @@ jobs:
         run: |
           set -euo pipefail
           before_commit="$(git rev-parse HEAD)"
-          just ci update
+          update_stable="${{ inputs.update_stable || 'false' }}"
+          if [[ "$update_stable" == "true" ]]; then
+            just ci update --update-stable
+          else
+            just ci update
+          fi
           after_commit="$(git rev-parse HEAD)"
           if [[ "$before_commit" == "$after_commit" ]]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
