@@ -14,8 +14,9 @@ in
     enable = mkEnableOption "Whether to use read tools.";
   };
   config = mkIf cfg.enable {
+    homebrew.brews = [ "darkline-cli" ];
     homebrew.casks = [
-      "skim" # PDF
+      "darkline" # "skim" # PDF
       "calibre" # "koodo-reader", 书籍管理和阅读
       # "shanyouli/tap/alexandria" # 阅读工具
       "readest"
